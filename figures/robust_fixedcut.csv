@@ -1,0 +1,7 @@
+landmark,horizon,median_cut,shunt_rate_low,shunt_rate_high,reverse_direction
+3,7,8.09,0.083,0.061,TRUE
+3,14,8.09,0.271,0.102,TRUE
+7,7,7.8,0.132,0.074,TRUE
+7,14,7.8,0.245,0.185,TRUE
+10,7,7.81,0.151,0.093,TRUE
+10,14,7.81,0.208,0.185,TRUE

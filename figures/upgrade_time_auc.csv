@@ -1,0 +1,7 @@
+landmark,horizon,n_pct,n_abs,events_pct,events_abs,AUC_base,AUC_NLR_pct,AUC_NLR_abs
+3,7,94,60,5,5,,,
+3,14,94,60,17,16,,,
+7,7,108,70,13,12,,,
+7,14,108,70,27,23,,,
+10,7,111,72,15,12,,,
+10,14,111,72,24,20,,,

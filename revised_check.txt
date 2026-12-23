@@ -1,0 +1,200 @@
+# Systemic Immune Ratios and Neutrophil-Driven Transcriptomic Inflammation in Aneurysmal Subarachnoid Hemorrhage: An Exploratory Landmark Analysis of Shunt Dependence
+
+Zhenglin Liu, MD; Jian Yin, MD
+
+Department of Neurosurgery, The Second Affiliated Hospital of Dalian Medical University, Dalian, Liaoning, China
+
+Corresponding author: Jian Yin, MD, Department of Neurosurgery, The Second Affiliated Hospital of Dalian Medical University, 467 Zhongshan Road, Shahekou District, Dalian 116023, Liaoning, China. Email: jyin@dmu.edu.cn
+
+# Abstract
+
+Aneurysmal subarachnoid hemorrhage (aSAH) activates a systemic innate immune response whose molecular architecture and bedside predictive value remain incompletely defined. This exploratory study integrated a retrospective clinical cohort with independent transcriptomic profiling. From MIMIC-IV v3.1, 317 adults with aSAH and external ventricular drainage (EVD) were identified using validated procedure codes; ventriculoperitoneal shunting (VPS; n=89, 28.1%) was defined by a narrow peritoneal-cavity definition, with in-hospital death treated as a competing event. Landmark analyses at post-EVD days 3, 7, and 10 over 7- and 14-day horizons compared a base model (age, aneurysm treatment) with an immune model adding neutrophil- and monocyte-to-lymphocyte ratios (NLR, MLR) derived from differential-count percentages, using AUC with DeLong tests, Brier scores, calibration, bootstrap confidence intervals, decision-curve analysis, and multiple imputation. The independent peripheral-blood dataset GSE36791 was analyzed with limma and gene-set enrichment as mechanistic context. The immune model showed higher point estimates of AUC at all six settings (e.g., day 3/7-day 0.822 vs 0.639), but no DeLong comparison was significant (smallest p=0.071), complete-case samples were small (n=94–111), no pooled NLR or MLR coefficient was significant, and net benefit was limited. Estimated hazard directions were inconsistent and partly opposite to the a priori hypothesis, with lower rather than higher NLR strata showing greater cumulative shunt incidence. GSE36791 showed neutrophil enrichment (FDR=0.0019), lymphocyte depletion, and TNF–NFκB, IL6–JAK–STAT3, and complement activation. Transcriptomic evidence supports a neutrophil-driven inflammatory background that lends biological plausibility to a weak, statistically uncertain bedside signal; it does not establish prediction of shunting, and the findings should be treated as hypothesis-generating.
+
+Keywords: neutrophil-to-lymphocyte ratio; systemic inflammation; neuroimmunology; aneurysmal subarachnoid hemorrhage; hydrocephalus; ventriculoperitoneal shunt; landmark analysis; transcriptomics
+
+# 1. Introduction
+
+Aneurysmal subarachnoid hemorrhage is a life-threatening subtype of stroke that elicits a powerful systemic inflammatory response, with substantial mortality and long-term disability [1]. Aneurysm rupture releases blood products into the subarachnoid space and activates innate immunity, producing a characteristic peripheral pattern of neutrophilia and relative lymphopenia. Systemic inflammation is increasingly implicated in secondary brain injury, cerebral vasospasm, and disturbances of cerebrospinal fluid circulation after aSAH. Peripheral immune ratios, particularly the neutrophil-to-lymphocyte and monocyte-to-lymphocyte ratios, are inexpensive and widely measured, and prior work has explored inflammatory markers in relation to shunt dependence and functional outcome [2,3]. However, the incremental value of these ratios over basic clinical variables, their calibration and clinical utility, and their robustness to substantial missing data have not been established.
+
+Acute hydrocephalus complicates up to one-third of aSAH cases and is a leading indication for external ventricular drainage, which rapidly lowers intracranial pressure but also introduces risks of infection, catheter injury, and prolonged dependency [4,5]. Persistent impairment of CSF absorption leads a sizeable minority, roughly 15–30%, to require permanent ventriculoperitoneal shunting, an intervention carrying lifelong risks of obstruction, infection, and over-drainage [6,7]. Identifying patients early who are likely to become shunt-dependent could support monitoring and counseling, but reliable prediction remains difficult.
+
+Clinical and administrative databases offer large real-world samples, but their analysis is vulnerable to misclassification and to circular time definitions in which the drainage interval itself is used both as the analysis timescale and as a predictor. A defensible approach is landmark analysis, which fixes a clinically meaningful prediction time, includes only patients still event-free at that time, and relates information available by that landmark to outcomes over a defined subsequent horizon [8]. Because the competing risk of death is high in aSAH, shunt prediction must also account for patients who die before they can be shunted [4].
+
+We therefore designed an exploratory, methodologically disciplined retrospective cohort study with three aims: first, to construct an aSAH-EVD cohort using only validated procedure codes and a narrow shunt definition; second, to evaluate whether NLR and MLR add incremental discrimination, calibration, and net benefit for subsequent shunting within a landmark competing-risk framework, with internal validation and multiple imputation; and third, to characterize the systemic inflammatory background using an independent peripheral-blood transcriptomic dataset, explicitly without treating it as an external validation of shunt outcomes. We did not presuppose a prognostic effect; given the anticipated missingness and limited number of events, effect direction, uncertainty, and clinical utility were emphasized over isolated significance tests.
+
+# 2. Results
+
+## 2.1. Cohort and Baseline Characteristics
+
+The validated construction yielded 319 records, of which 317 unique admissions remained after deduplication. A narrow-definition VPS was placed in 89 patients (28.1%), at a median of post-EVD day 16 (range 5–51). Aneurysm treatment was documented in 87 patients (27.4%), and 83 (26.2%) died in hospital. Baseline characteristics stratified by shunt status are shown in Table 1. Age, sex, race, insurance, treatment, NLR, and MLR did not differ significantly between shunt groups, with standardized differences generally below 0.3. In-hospital death was strongly concentrated among non-shunted patients, reflecting the competing-risk structure: patients must survive long enough to be shunted, and this difference is not a protective effect.
+
+Table 1. Baseline characteristics of the study cohort, stratified by shunt status.
+
+| n | 228 | 89 |  |
+| --- | --- | --- | --- |
+| Age, years, mean (SD) | 58.86 (16.07) | 60.70 (11.37) | 0.324 |
+| Sex, n (%) |  |  | 0.830 |
+| Female | 138 (60.5) | 52 (58.4) |  |
+| Male | 90 (39.5) | 37 (41.6) |  |
+| Race, n (%) |  |  | 0.213 |
+| Asian | 8 (3.5) | 5 (5.6) |  |
+| Black | 11 (4.8) | 8 (9.0) |  |
+| Other/Unknown | 98 (43.0) | 29 (32.6) |  |
+| White | 111 (48.7) | 47 (52.8) |  |
+| Insurance, n (%) |  |  | 0.280 |
+| Not documented | 21 (9.2) | 5 (5.6) |  |
+| Medicaid | 39 (17.1) | 12 (13.5) |  |
+| Medicare | 83 (36.4) | 28 (31.5) |  |
+| Other | 6 (2.6) | 5 (5.6) |  |
+| Private | 79 (34.6) | 39 (43.8) |  |
+| Marital status, n (%) |  |  | 0.281 |
+| Not documented | 61 (26.8) | 14 (15.7) |  |
+| DIVORCED | 15 (6.6) | 8 (9.0) |  |
+| MARRIED | 89 (39.0) | 41 (46.1) |  |
+| SINGLE | 50 (21.9) | 19 (21.3) |  |
+| WIDOWED | 13 (5.7) | 7 (7.9) |  |
+| Aneurysm treatment, n (%) |  |  | 0.168 |
+| No | 160 (70.2) | 70 (78.7) |  |
+| Yes | 68 (29.8) | 19 (21.3) |  |
+| In-hospital death, n (%) |  |  | <0.001 |
+| Alive | 147 (64.5) | 87 (97.8) |  |
+| Died | 81 (35.5) | 2 (2.2) |  |
+| NLR, median [IQR] | 8.22 [5.07, 12.14] | 6.23 [4.28, 13.24] | 0.516 |
+| MLR, median [IQR] | 0.57 [0.37, 0.84] | 0.53 [0.25, 0.74] | 0.547 |
+
+Values are n (%) unless otherwise indicated; continuous variables are mean (SD) or median [IQR]. At the full-cohort level, 94.3% of subjects had at least one differential-count measurement, whereas at the landmark time points only 32.6–48.1% had a complete, contemporaneous neutrophil–lymphocyte–monocyte set available before the landmark; NLR and MLR were therefore unavailable for 51.9–67.4% of each landmark risk set.
+
+## 2.2. Landmark Discrimination
+
+Complete-case immune samples were small, ranging from 94 to 111 across landmarks, corresponding to 32.6–48.1% of the underlying risk sets (n=288, 260, and 231 at days 3, 7, and 10). Within the short windows the number of shunt events was small (19–55 across the full risk sets, and fewer within complete cases), yielding low events-per-variable. The immune model produced higher point estimates of AUC than the base model at all six landmark–horizon combinations, with the largest separation at the day 3/7-day setting (0.822 vs 0.639). However, every DeLong comparison was non-significant (p values 0.071–0.806), and lower-coverage absolute-count models, including the systemic immune-inflammation index, were unstable and were not used for primary conclusions. The higher AUC estimates should therefore be read as imprecise, in-sample rankings rather than validated discrimination.
+
+Table 2. Landmark discrimination: base versus immune model AUC with DeLong comparison p values.
+
+| Landmark | Horizon | Complete n | AUC base | AUC immune | DeLong p |
+| --- | --- | --- | --- | --- | --- |
+| Day 3 | 7 d | 94 | 0.639 | 0.822 | 0.226 |
+| Day 3 | 14 d | 94 | 0.576 | 0.639 | 0.218 |
+| Day 7 | 7 d | 108 | 0.585 | 0.671 | 0.191 |
+| Day 7 | 14 d | 108 | 0.573 | 0.649 | 0.071 |
+| Day 10 | 7 d | 111 | 0.535 | 0.591 | 0.544 |
+| Day 10 | 14 d | 111 | 0.587 | 0.598 | 0.806 |
+
+## 2.3. Calibration and Internal Validation
+
+Brier scores were consistently lowest for the immune model, intermediate for the base model, and highest for the uninformative model, and prediction skills were positive but small (maximum 0.094). Calibration curves lay close to the diagonal in the low-probability region, but predicted probabilities were concentrated there, indicating limited ability to identify high-risk patients. Bootstrap AUC confidence intervals were wide; although most lower bounds exceeded 0.5, several extended below 0.6, and short-horizon estimates were imprecise. Cutpoint analyses showed NLR thresholds varying widely (approximately 4.3–9.9) without a stable value, and competing-risk cumulative incidence stratification was inconsistent, including counterintuitive crossings; consequently no clinically usable cutoff is proposed.
+
+## 2.4. Clinical Utility and Multiple Imputation
+
+Decision-curve analysis showed a small net benefit of the immune model over the base model only within a narrow low-to-moderate threshold range, with no benefit at higher thresholds and substantial overlap of the curves. After multiple imputation, the immune model retained higher discrimination than the base model across all six combinations (immune above base in essentially all imputed datasets), indicating that the direction of incremental discrimination is not an artifact of complete-case selection. Nevertheless, no individual pooled NLR or MLR coefficient reached significance, and short-horizon degrees of freedom were very low. Under the missing-at-random assumption, these results support a consistent direction of incremental discrimination in AUC rather than an independent prognostic effect. The pooled coefficients did not show a coherent direction: most NLR estimates were negative (higher NLR associated with lower, not higher, shunt hazard), so the AUC differences cannot be interpreted as a clinically meaningful inflammatory dose–response.
+
+## 2.5. Transcriptomic Inflammatory Context
+
+In GSE36791, differential expression identified hundreds of genes, with up-regulation of myeloid and neutrophil-associated genes such as MMP9, ARG1, and S100A12 and down-regulation of lymphocyte-associated genes. Single-sample enrichment showed significantly higher neutrophil abundance (FDR=0.0019) and significantly lower B, CD4, CD8, NK, and dendritic cell abundance. TNF–NFκB (FDR approximately 9 × 10⁻¹²), inflammatory response, IL6–JAK–STAT3, complement, and IL2–STAT5 pathways were significantly up-regulated. This neutrophil-up/lymphocyte-down pattern mirrors the balance represented clinically by the NLR. In contrast, monocyte and macrophage enrichment did not differ significantly (all FDR>0.10), so no transcriptomic counterpart could be established for the MLR. Because this dataset lacks shunt outcomes, these findings explain the systemic inflammatory background of aSAH but cannot identify who will be shunted.
+
+# 3. Discussion
+
+In a carefully reconstructed aSAH-EVD cohort, adding NLR and MLR to a simple clinical model produced higher point estimates of short-horizon discrimination at every landmark, and this directional pattern survived bootstrap and multiple-imputation scrutiny. The apparent improvement was, however, modest and statistically uncertain: it never reached significance on DeLong testing, was informative only within a narrow low-probability range, offered limited clinical utility, and arose from small complete-case samples with heavy missingness. The estimated hazard directions were inconsistent and partly opposite to the hypothesis. An independent transcriptomic dataset displayed a neutrophil-driven, lymphocyte-depleted inflammatory state with activated innate immune pathways, providing biological plausibility for the existence of an NLR-related inflammatory pattern but no ability to predict shunting.
+
+## 3.1. Interpretation of the Immune Signal
+
+The concordance across discrimination, calibration, imputation, and transcriptomic composition is more informative than any single p value: a directionally consistent neutrophil/lymphocyte imbalance appears to carry weak incremental information about early shunt dependence, although the evidence is insufficient to establish a prognostic effect. This broadly aligns with prior work exploring inflammatory markers after aSAH [2,3]. Three observations argue firmly against treating NLR or MLR as independent risk factors or management triggers. First, no DeLong comparison or pooled coefficient was significant, Brier skills were small, and cutpoints were unstable. Second, the direction of association was not biologically coherent: most cause-specific NLR coefficients were negative and the competing-risk cumulative incidence was higher in the low-NLR stratum (Figure 3), opposite to the prespecified direction. Because patients with the most extreme systemic inflammation more often die before they can be shunted, this pattern is most plausibly explained by illness-severity confounding and the competing-event structure rather than by a protective or causal effect. Third, the counterintuitive cumulative-incidence findings and direction-dependent hazard estimates indicate that under competing risks the relationship is not simple and may be confounded by indication for prolonged drainage. Our negative MLR finding diverges from a smaller single-center study in which the absolute monocyte count on admission predicted shunt-dependent hydrocephalus [9]; the difference in construct (a percentage ratio rather than an absolute count), the competing-risk design, and differing patient mix may explain this discrepancy.
+
+## 3.2. Methodological Lessons
+
+Two design choices are central to credibility. First, excluding the mislabeled central-venous item and defining EVD and shunting through validated procedure codes avoids the exposure misclassification that can inflate associations. Second, the landmark framework separates the timescale from the predictor and restricts prediction to information genuinely available at the decision time, eliminating the circularity of using total drainage duration as a predictor, because drainage ends at shunt placement. Explicitly modeling death as a competing event prevents the overestimation of shunt risk that standard Kaplan–Meier analysis would produce [4,8].
+
+## 3.3. Mechanistic Context
+
+The transcriptomic findings, including neutrophil enrichment, lymphocyte depletion, and activation of TNF–NFκB, IL6–STAT3, and complement, are characteristic of a systemic innate immune response after aneurysm rupture. Their convergence with the clinical NLR supports the biological plausibility of the weak clinical signal. The lack of significant monocyte/macrophage enrichment is an important negative finding and cautions against extending the interpretation to MLR. We stress that GSE36791 contains no shunt endpoint; calling it an external validation would overstate the evidence, and it is presented strictly as mechanism.
+
+## 3.4. Limitations
+
+The study has several limitations. First, its retrospective single-database design is subject to coding and documentation errors despite validated definitions, and residual confounding by illness severity and indication cannot be excluded. Second, immune measurements were missing for the majority of landmark patients (51.9–67.4%); multiple imputation assumes data are missing at random, an assumption that cannot be verified, and complete-case samples were small. Third, limited events and separation produced imprecise, sometimes non-convergent estimates, wide bootstrap intervals, and unstable cutpoints, so no causal or threshold conclusions are warranted. Fourth, important predictors such as imaging grade, intraventricular hemorrhage volume, vasospasm, drainage volume, and weaning protocols were not available. Fifth, no dataset with a shunt outcome was available for true external validation; the transcriptomic dataset addresses mechanism only, and generalizability to non-United States and pediatric settings is uncertain. Sixth, the primary NLR and MLR were computed from differential-count percentages rather than absolute cell counts; because leukocyte percentages sum to a fixed whole and are not independent, these ratio constructs approximate but are not identical to the conventional absolute-count NLR, which limits direct comparison with the published NLR literature. Finally, the AUC was computed on fixed landmark risk sets with a static ROC approach rather than time-dependent ROC methodology, and the small number of events precluded stable multivariable estimation.
+
+## 3.5. Future Directions
+
+Larger multi-center cohorts with complete serial immune measurements, imaging and physiological variables, and documented shunt endpoints are needed to determine whether the consistent but weak incremental discrimination observed here translates into validated, clinically useful prediction. Prospective evaluation of dynamic landmark models incorporating time-varying inflammatory and drainage data, alongside mechanistic studies of impaired CSF absorption, would be the most productive next steps.
+
+# 4. Materials and Methods
+
+## 4.1. Data Source and Reporting
+
+We analyzed the Medical Information Mart for Intensive Care IV, version 3.1 (MIMIC-IV), a de-identified United States critical-care database [5,7]. Because the data are de-identified and publicly available through a credentialed process, the study was exempt from institutional review board approval. The study follows a retrospective cohort design and reports cohort construction, code definitions, and convergence diagnostics transparently.
+
+## 4.2. Cohort Construction and Code Validation
+
+Adult patients with aSAH were identified using International Classification of Diseases (ICD)-9 code 430 and ICD-10 I60 series. EVD placement was defined by validated ICD-9 procedure code 0221 and ICD-10 0096 series. We deliberately excluded a database item (itemid 224263) whose official label is a multi-lumen central venous catheter rather than an EVD, and relied on procedure codes rather than this ambiguous item. The narrow VPS outcome used ICD-9 code 0234 and the ICD-10 0016 series restricted to peritoneal-cavity procedures. Aneurysm treatment (clipping, coiling, or related definitive procedures) was identified by validated procedure codes. Time origin was the EVD placement time, reconciled between procedure-event timestamps and procedure-code dates. Duplicate hospital records were resolved by retaining one record per admission.
+
+## 4.3. Immune Variables
+
+Differential cell counts were extracted from laboratory events. At the full-cohort level, neutrophil, lymphocyte, and monocyte percentages (itemids 51256, 51244, 51254) were each recorded for 94.3% of subjects at least once, whereas absolute neutrophil and lymphocyte counts (itemids 52075, 51133) and platelets (51265) had lower or comparable coverage (67.1–99.4%). At each landmark, the most recent measurement on or before that time was retained; because a complete contemporaneous neutrophil–lymphocyte–monocyte set was required, landmark-level availability fell to 32.6–48.1%. The primary NLR was defined as the neutrophil percentage divided by the lymphocyte percentage and MLR as the monocyte percentage divided by the lymphocyte percentage; these are differential-percentage ratios and are not identical to ratios of absolute cell counts. Ratios based on absolute counts (including the systemic immune-inflammation index) were treated as secondary because of lower coverage. The number and proportion of missing immune values were recorded at every landmark.
+
+## 4.4. Outcomes and Landmark Risk Sets
+
+The primary outcome was narrow-definition VPS placement; in-hospital death was a competing event. At landmarks of post-EVD days 3, 7, and 10, patients who remained alive, free of shunt, and not yet discharged were included. Within each risk set, patients were classified over subsequent 7- and 14-day horizons as shunt, competing death, or censored. Follow-up time was measured from the landmark.
+
+## 4.5. Statistical Models
+
+Two cause-specific Cox proportional hazards models for the shunt event, treating death as a competing event rather than a censoring observation, were fitted within each risk set: a base model containing age and aneurysm treatment, and an immune model adding NLR and MLR. Firth penalized Cox regression was used where separation was encountered. For descriptive competing-risk incidence, non-parametric cumulative incidence functions were estimated with death as the competing event; cause-specific Cox models were used for covariate effects and Fine–Gray-type subdistribution estimates for incidence display, as the two answer different questions and are not interchanged. Discrimination was summarized by ROC AUC computed on each fixed landmark risk set from the models' linear predictors, with base versus immune models compared by DeLong tests; this is a static, within-risk-set AUC rather than a time-dependent AUC and is reported with that limitation. Calibration used Brier scores against null and base reference models and calibration curves, with prediction skill summarized. Internal validation used 200 bootstrap resamples to derive AUC confidence intervals. Decision-curve analysis computed net benefit across threshold probabilities relative to treat-all and treat-none strategies. Because immune data were missing for the majority of landmark patients, multiple imputation by predictive mean matching (m=20), incorporating the outcome and follow-up, was used to re-estimate discrimination and to pool Cox coefficients under Rubin's rules.
+
+## 4.6. Transcriptomic Mechanistic Analysis
+
+GSE36791 contains peripheral-blood profiles of ruptured-aneurysm SAH patients and headache controls on a common Illumina platform. After platform annotation, differential expression was performed with limma, immune-cell composition was estimated by single-sample gene-set enrichment analysis, and Hallmark pathways were tested by gene-set enrichment. This dataset has no shunt outcome labels and was therefore used only to characterize the systemic inflammatory background, never as an external validation or to predict shunting.
+
+## 4.7. Software
+
+Analyses used R 4.4.3 with the data.table, survival, cmprsk, pROC, coxphf, pec, mice, tableone, GEOquery, limma, GSVA, clusterProfiler, msigdbr, and fgsea packages. Two-sided p values below 0.05 were considered significant; given the exploratory aims and multiple correlated endpoints, effect sizes and uncertainty are emphasized over isolated significance thresholds.
+
+# 5. Conclusions
+
+Within a validated landmark competing-risk framework, NLR and MLR yielded higher but statistically uncertain point estimates of short-horizon discrimination for shunt dependence after aSAH, with limited calibration and net benefit, no significant pooled coefficients, and effect directions that were inconsistent and partly opposite to the hypothesis; no independent prognostic effect is established. Transcriptomic data corroborate a neutrophil-driven systemic inflammatory background that offers biological plausibility but does not predict shunting. These are exploratory, hypothesis-generating findings that require confirmation in larger prospective cohorts with complete serial measurements, absolute-count immune indices, time-dependent validation, and an external shunt endpoint.
+
+# Declarations
+
+Author Contributions: ZL: conceptualization, methodology, data curation, formal analysis, writing–original draft. JY: conceptualization, methodology, supervision, writing–review and editing, funding acquisition. Both authors read and approved the final manuscript and agree to be accountable for the work.
+
+Funding: This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.
+
+Institutional Review Board Statement: The study used de-identified, publicly available data and was exempt from institutional review board review.
+
+Informed Consent Statement: Not applicable.
+
+Data Availability Statement: MIMIC-IV is available through PhysioNet (https://physionet.org/content/mimiciv/) subject to credentialing. GSE36791 is available through the Gene Expression Omnibus. The full analysis code will be deposited in a public GitHub repository at the time of publication and is available from the corresponding author upon reasonable request.
+
+Acknowledgments: The authors acknowledge the use of a large language model (Kimi; Moonshot AI) for language editing and clarity improvement during manuscript preparation. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
+
+Conflicts of Interest: The authors declare no competing interests.
+
+# References
+
+1. Macdonald, R.L.; Schweizer, T.A. Spontaneous subarachnoid haemorrhage. Lancet 2017, 389, 655–666. https://doi.org/10.1016/S0140-6736(16)30668-7.
+
+2. Rostgaard, N.; Olsen, M.H.; Capion, T.; MacAulay, N.; Juhler, M. Inflammatory markers as predictors of shunt dependency and functional outcome in patients with aneurysmal SAH. Biomedicines 2023, 11, 997. https://doi.org/10.3390/biomedicines11040997.
+
+3. Chan, M.; Alaraj, A.; Calderon, M.; et al. Prediction of ventriculoperitoneal shunt dependency in patients with aneurysmal subarachnoid hemorrhage. J. Neurosurg. 2009, 110, 44–49. PMID: 18950263.
+
+4. Putter, H.; Fiocco, M.; Geskus, R.B. Tutorial in biostatistics: competing risks and multi-state models. Stat. Med. 2007, 26, 2389–2430. https://doi.org/10.1002/sim.2712.
+
+5. Johnson, A.; Bulgarelli, L.; Pollard, T.; Gow, B.; Moody, B.; Horng, S.; Celi, L.A.; Mark, R. MIMIC-IV (version 3.1). PhysioNet 2024. https://doi.org/10.13026/kpb9-mt58.
+
+6. Little, A.S.; Zabramski, J.M.; Peterson, M.; et al. Ventriculoperitoneal shunting after aneurysmal subarachnoid hemorrhage: analysis of the indications, complications, and outcome with a focus on patients with borderline ventriculomegaly. Neurosurgery 2008, 62, 618–627. https://doi.org/10.1227/01.neu.0000317310.62073.b2.
+
+7. Johnson, A.E.W.; Bulgarelli, L.; Pollard, T.; et al. MIMIC-IV, a freely accessible electronic health record dataset. Sci. Data 2023, 10, 1. https://doi.org/10.1038/s41597-022-01899-x.
+
+8. van Houwelingen, H.C. Dynamic prediction by landmarking in event history analysis. Scand. J. Stat. 2007, 34, 70–85. https://doi.org/10.1111/j.1467-9469.2006.00529.x.
+
+9. Cuoco, J.A.; Guilliams, E.L.; Klein, B.J.; Witcher, M.R.; Marvin, E.A.; Patel, B.M.; Entwistle, J.J. Monocyte count on admission is predictive of shunt-dependent hydrocephalus after aneurysmal subarachnoid hemorrhage. Front. Surg. 2022, 9, 879050. https://doi.org/10.3389/fsurg.2022.879050.
+
+# Figure Legends
+
+Figure 1. Calibration curves for base and immune landmark models with reference diagonal; predicted probabilities are concentrated in the low-probability range.
+
+Figure 2. Decision-curve analysis comparing base and immune models with treat-all and treat-none reference lines across six landmark–horizon settings.
+
+Figure 3. Competing-risk cumulative incidence of shunt by NLR strata at the day-7 landmark (cutoff 9.93), with death as the competing event. The low-NLR stratum shows higher cumulative shunt incidence than the high-NLR stratum, illustrating the inconsistent, hypothesis-opposite stratification.
+
+Figure 4. GSE36791 volcano plot of differential expression between ruptured-aneurysm SAH and controls, highlighting myeloid and lymphoid genes.
+
+Figure 5. GSE36791 single-sample enrichment of immune-cell abundance, showing significant neutrophil elevation and lymphocyte subset depletion.
+
+Figure 6. GSE36791 Hallmark pathway enrichment. All pathways significant at FDR<0.05 are shown, ordered by normalized enrichment score (SAH vs control), with positive (up-regulated) and negative (down-regulated) directions displayed; inflammatory pathways including TNF–NFκB, IL6–JAK–STAT3, inflammatory response, complement, and coagulation are highlighted.

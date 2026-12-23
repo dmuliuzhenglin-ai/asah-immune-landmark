@@ -1,0 +1,18 @@
+# Preview / rendering artifacts
+.preview/
+*.preview
+
+# R
+.Rhistory
+.RData
+.Rapp.history
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.tmp
+~$*

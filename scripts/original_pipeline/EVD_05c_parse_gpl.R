@@ -1,0 +1,8 @@
+library(GEOquery)
+gpl <- getGEO(filename="D:/MIMIC/GEO/GPL10558.annot.txt")
+tb <- Table(gpl)
+cat("注释表 dim:",dim(tb),"\n")
+cat("列名:\n"); print(names(tb))
+cat("\n前3行:\n"); print(head(tb,3))
+saveRDS(tb,"D:/MIMIC/GEO/GPL10558_table.rds")
+cat("\n[保存] GPL10558_table.rds\n")
